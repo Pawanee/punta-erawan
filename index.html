@@ -1,95 +1,1046 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Punta Erawan Co., Ltd.</title>
+
+  <title>Punta Erawan Co., Ltd. | MEP Contractor</title>
+
+  <meta
+    name="description"
+    content="Punta Erawan Co., Ltd. ผู้รับเหมางานระบบประกอบอาคาร MEP ครอบคลุมระบบไฟฟ้า ประปา สุขาภิบาล HVAC ป้องกันอัคคีภัย และระบบสื่อสาร"
+  >
+
   <style>
-    body {
-      font-family: "Prompt", sans-serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background-color: #f8fafc;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, "Noto Sans Thai", sans-serif;
+      background: #f8fafc;
       color: #1e293b;
+      line-height: 1.7;
     }
-    header {
-      background: linear-gradient(90deg, #16a34a, #065f46);
-      color: white;
-      padding: 20px 16px;
-      text-align: center;
-      font-size: 22px;
-      font-weight: 700;
+
+    a {
+      color: inherit;
     }
+
+    img {
+      max-width: 100%;
+    }
+
     .container {
-      max-width: 800px;
+      width: min(1120px, calc(100% - 32px));
       margin: auto;
-      padding: 16px;
     }
-    .card {
-      background: white;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+
+    /* =========================
+       NAVIGATION
+    ========================== */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid #e2e8f0;
+      backdrop-filter: blur(10px);
     }
-    h2 {
-      color: #15803d;
-      margin-top: 0;
+
+    .nav-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
     }
-    .services li {
-      padding: 6px 0;
-    }
-    .footer {
-      text-align: center;
-      padding: 16px;
-      color: #64748b;
-      font-size: 12px;
-    }
-    .btn {
-      display: inline-block;
-      background: #16a34a;
-      color: white;
-      padding: 10px 18px;
-      border-radius: 999px;
+
+    .brand {
       text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-main {
+      color: #15803d;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      color: #64748b;
+      font-size: 11px;
+      margin-top: 4px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #334155;
+      font-size: 14px;
       font-weight: 600;
       transition: 0.2s;
     }
-    .btn:hover {
+
+    .nav-links a:hover {
+      color: #16a34a;
+    }
+
+    .nav-contact {
+      background: #16a34a;
+      color: #fff !important;
+      padding: 10px 18px;
+      border-radius: 999px;
+    }
+
+    .nav-contact:hover {
       background: #15803d;
+    }
+
+    /* =========================
+       HERO
+    ========================== */
+
+    .hero {
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          110deg,
+          rgba(5, 46, 22, 0.97),
+          rgba(6, 95, 70, 0.93),
+          rgba(22, 163, 74, 0.78)
+        );
+      color: white;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 80% 25%, rgba(255,255,255,0.15), transparent 25%),
+        radial-gradient(circle at 20% 90%, rgba(255,255,255,0.08), transparent 30%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 90px 0;
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: #86efac;
+    }
+
+    .hero-description {
+      max-width: 760px;
+      color: #dcfce7;
+      font-size: 18px;
+      margin-bottom: 34px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #166534;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: #f0fdf4;
+    }
+
+    .btn-outline {
+      color: white;
+      border: 1px solid rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.14);
+    }
+
+    /* =========================
+       GENERAL SECTION
+    ========================== */
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-light {
+      background: #ffffff;
+    }
+
+    .section-soft {
+      background: #f1f5f9;
+    }
+
+    .section-dark {
+      background: #052e16;
+      color: white;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 50px;
+    }
+
+    .section-label {
+      color: #16a34a;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .section-dark .section-heading h2 {
+      color: white;
+    }
+
+    .section-heading p {
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .section-dark .section-heading p {
+      color: #bbf7d0;
+    }
+
+    /* =========================
+       ABOUT
+    ========================== */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      color: #0f172a;
+      margin-bottom: 22px;
+      line-height: 1.25;
+    }
+
+    .about-content p {
+      color: #475569;
+      margin-bottom: 18px;
+    }
+
+    .about-panel {
+      padding: 42px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #166534, #065f46);
+      color: white;
+      box-shadow: 0 25px 60px rgba(6,95,70,0.15);
+    }
+
+    .about-panel h3 {
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .about-panel p {
+      color: #dcfce7;
+      margin-bottom: 22px;
+    }
+
+    .about-values {
+      display: grid;
+      gap: 12px;
+    }
+
+    .value-item {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    /* =========================
+       SERVICES
+    ========================== */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 30px;
+      transition: 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(15,23,42,0.08);
+      border-color: #bbf7d0;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: #dcfce7;
+      font-size: 25px;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      color: #166534;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    /* =========================
+       WORK PROCESS
+    ========================== */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 28px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .process-number {
+      font-size: 38px;
+      font-weight: 800;
+      color: #86efac;
+      margin-bottom: 18px;
+    }
+
+    .process-card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .process-card p {
+      color: #bbf7d0;
+      font-size: 14px;
+    }
+
+    /* =========================
+       PROJECTS
+    ========================== */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project-card {
+      min-height: 280px;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(5,46,22,0.96),
+          rgba(22,101,52,0.82)
+        );
+      border-radius: 22px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: white;
+      overflow: hidden;
+    }
+
+    .project-type {
+      color: #86efac;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      color: #dcfce7;
+      font-size: 14px;
+    }
+
+    /* =========================
+       CONTACT
+    ========================== */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      color: white;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .contact-info > p {
+      color: #bbf7d0;
+      margin-bottom: 30px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .contact-item small {
+      display: block;
+      color: #86efac;
+      margin-bottom: 3px;
+    }
+
+    .contact-item a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .contact-action {
+      padding: 36px;
+      background: white;
+      border-radius: 24px;
+      color: #1e293b;
+    }
+
+    .contact-action h3 {
+      color: #166534;
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .contact-action p {
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .btn-green {
+      background: #16a34a;
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: #15803d;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+
+    footer {
+      background: #021b0c;
+      color: #94a3b8;
+      padding: 24px 0;
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .footer-brand {
+      color: #dcfce7;
+      font-weight: 700;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================== */
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        min-height: 560px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brand-main {
+        font-size: 18px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .hero-inner {
+        padding: 75px 0;
+      }
+
+      .hero-description {
+        font-size: 16px;
+      }
+
+      .services-grid,
+      .projects-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-panel,
+      .contact-action {
+        padding: 26px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
     }
   </style>
 </head>
+
 <body>
-  <header>Punta Erawan Co., Ltd.</header>
-  <div class="container">
-    <div class="card">
-      <h2>เกี่ยวกับเรา</h2>
-      <p><strong>Punta Erawan Co., Ltd.</strong> ดำเนินธุรกิจด้านงานระบบภายในอาคาร (MEP Contractor) 
-      ครอบคลุมระบบไฟฟ้า, ประปา, สุขาภิบาล, ปรับอากาศและระบายอากาศ, ระบบป้องกันอัคคีภัย และระบบสื่อสาร.</p>
-    </div>
 
-    <div class="card">
-      <h2>บริการของเรา</h2>
-      <ul class="services">
-        <li>🔌 ระบบไฟฟ้าและแสงสว่าง (Electrical System)</li>
-        <li>🚿 ระบบประปาและสุขาภิบาล (Plumbing & Sanitary)</li>
-        <li>❄️ ระบบปรับอากาศและระบายอากาศ (HVAC)</li>
-        <li>🔥 ระบบป้องกันอัคคีภัย (Fire Protection)</li>
-        <li>📡 ระบบสื่อสารและเครือข่าย (Communication & Network)</li>
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+
+      <a href="#home" class="brand">
+        <span class="brand-main">PUNTA ERAWAN</span>
+        <span class="brand-sub">MEP Engineering & Contractor</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">หน้าแรก</a></li>
+        <li><a href="#about">เกี่ยวกับเรา</a></li>
+        <li><a href="#services">บริการ</a></li>
+        <li><a href="#projects">ผลงาน</a></li>
+        <li><a href="#contact" class="nav-contact">ติดต่อเรา</a></li>
       </ul>
-    </div>
 
-    <div class="card">
-      <h2>ติดต่อเรา</h2>
-      <p>📞 โทร: <a href="tel:+66912345678">091-234-5678</a><br>
-         📧 อีเมล: <a href="mailto:info@punta-erawan.com">info@punta-erawan.com</a><br>
-         🏢 ที่อยู่: 123 ถนนสุขุมวิท แขวงบางนา กรุงเทพฯ</p>
-      <a class="btn" href="mailto:info@punta-erawan.com">ส่งอีเมลหาเรา</a>
     </div>
-  </div>
+  </nav>
 
-  <div class="footer">
-    © 2025 Punta Erawan Co., Ltd. | Designed by EE ⚡
-  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+
+      <div class="eyebrow">
+        MEP ENGINEERING & CONTRACTOR
+      </div>
+
+      <h1>
+        Building Systems.<br>
+        <span>Engineered Right.</span>
+      </h1>
+
+      <p class="hero-description">
+        บริษัท พันตา เอราวัณ จำกัด ให้บริการงานระบบประกอบอาคาร
+        ครอบคลุมงานระบบไฟฟ้า ประปาและสุขาภิบาล ระบบปรับอากาศ
+        ระบบป้องกันอัคคีภัย และระบบสื่อสาร
+        ตั้งแต่งานออกแบบ ประสานงาน ติดตั้ง ทดสอบ และส่งมอบระบบ
+      </p>
+
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#services">
+          ดูบริการของเรา
+        </a>
+
+        <a class="btn btn-outline" href="#contact">
+          ติดต่อทีมงาน
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="section-light" id="about">
+    <div class="container">
+
+      <div class="about-grid">
+
+        <div class="about-content">
+
+          <div class="section-label">About Us</div>
+
+          <h2>
+            งานระบบที่ดีต้องเริ่มจาก
+            การออกแบบและการประสานงานที่ถูกต้อง
+          </h2>
+
+          <p>
+            <strong>Punta Erawan Co., Ltd.</strong>
+            ดำเนินธุรกิจด้านงานระบบประกอบอาคาร
+            (Mechanical, Electrical and Plumbing — MEP)
+            สำหรับโครงการก่อสร้างและปรับปรุงอาคาร
+          </p>
+
+          <p>
+            เรามุ่งเน้นการทำงานที่ตรวจสอบได้
+            ประสานงานระหว่างระบบอย่างเป็นขั้นตอน
+            และให้ความสำคัญกับคุณภาพการติดตั้ง
+            ความปลอดภัย และการส่งมอบงานตามข้อกำหนดของโครงการ
+          </p>
+
+        </div>
+
+        <div class="about-panel">
+
+          <h3>Our Approach</h3>
+
+          <p>
+            เรามองงานระบบอาคารเป็นระบบเดียวกัน
+            ไม่ใช่งานแยกส่วน เพื่อช่วยลดปัญหาหน้างาน
+            และเพิ่มประสิทธิภาพของการก่อสร้าง
+          </p>
+
+          <div class="about-values">
+
+            <div class="value-item">
+              Engineering First
+            </div>
+
+            <div class="value-item">
+              Coordinated Installation
+            </div>
+
+            <div class="value-item">
+              Quality & Safety
+            </div>
+
+            <div class="value-item">
+              Testing & Commissioning
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+  <section class="section-soft" id="services">
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">Our Services</div>
+
+        <h2>
+          บริการงานระบบประกอบอาคารครบวงจร
+        </h2>
+
+        <p>
+          ครอบคลุมงานระบบหลักภายในอาคาร
+          ตั้งแต่การวางแผน ออกแบบ ประสานงาน
+          ติดตั้ง ทดสอบ และส่งมอบระบบ
+        </p>
+
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Electrical System</h3>
+          <p>
+            ระบบไฟฟ้ากำลัง ระบบแสงสว่าง
+            ตู้ MDB/DB ระบบสายไฟ ระบบต่อลงดิน
+            และงานระบบไฟฟ้าประกอบอาคาร
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Plumbing & Sanitary</h3>
+          <p>
+            ระบบน้ำดี น้ำเสีย ระบายน้ำ
+            สุขาภิบาล ปั๊มน้ำ ถังเก็บน้ำ
+            และระบบท่อประกอบอาคาร
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">❄️</div>
+          <h3>HVAC System</h3>
+          <p>
+            ระบบปรับอากาศ
+            ระบบระบายอากาศ
+            ระบบท่อลมและงานสนับสนุนระบบ HVAC
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🔥</div>
+          <h3>Fire Protection</h3>
+          <p>
+            ระบบดับเพลิง
+            ระบบ Fire Pump
+            ระบบ Sprinkler
+            และระบบประกอบด้านการป้องกันอัคคีภัย
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">📡</div>
+          <h3>Communication & Network</h3>
+          <p>
+            ระบบสื่อสาร
+            Network
+            Structured Cabling
+            และงานระบบสื่อสารภายในอาคาร
+          </p>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon">🛠️</div>
+          <h3>MEP Coordination</h3>
+          <p>
+            งานประสานแบบระบบ
+            ตรวจสอบพื้นที่ติดตั้ง
+            วางลำดับงาน
+            และลดปัญหาการชนกันของงานระบบ
+          </p>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROCESS -->
+  <section class="section-dark">
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">Work Process</div>
+
+        <h2>
+          จากแบบก่อสร้างสู่ระบบที่ใช้งานได้จริง
+        </h2>
+
+        <p>
+          กระบวนการทำงานเน้นการตรวจสอบ
+          ประสานงาน และทดสอบระบบอย่างเป็นขั้นตอน
+        </p>
+
+      </div>
+
+      <div class="process-grid">
+
+        <div class="process-card">
+          <div class="process-number">01</div>
+          <h3>Review</h3>
+          <p>
+            ตรวจสอบแบบ ข้อกำหนด
+            และเงื่อนไขของโครงการ
+          </p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-number">02</div>
+          <h3>Coordinate</h3>
+          <p>
+            ประสานงานระบบและพื้นที่ติดตั้ง
+            ก่อนเริ่มงานจริง
+          </p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-number">03</div>
+          <h3>Install</h3>
+          <p>
+            ติดตั้งตามแบบ
+            มาตรฐาน และแผนงานโครงการ
+          </p>
+        </div>
+
+        <div class="process-card">
+          <div class="process-number">04</div>
+          <h3>Test & Handover</h3>
+          <p>
+            ตรวจสอบ ทดสอบระบบ
+            และจัดเตรียมการส่งมอบงาน
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECTS -->
+  <section class="section-light" id="projects">
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">Projects</div>
+
+        <h2>
+          ประสบการณ์งานระบบหลากหลายประเภทอาคาร
+        </h2>
+
+        <p>
+          พื้นที่ส่วนนี้สามารถเพิ่มภาพโครงการจริง
+          ชื่อโครงการ ขอบเขตงาน และรายละเอียดผลงานได้ภายหลัง
+        </p>
+
+      </div>
+
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-type">Building MEP</div>
+          <h3>งานระบบอาคาร</h3>
+          <p>
+            Electrical • Plumbing • HVAC
+          </p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-type">Renovation</div>
+          <h3>งานปรับปรุงระบบ</h3>
+          <p>
+            Modification • Upgrade • Replacement
+          </p>
+        </div>
+
+        <div class="project-card">
+          <div class="project-type">Engineering</div>
+          <h3>งานออกแบบและประสานระบบ</h3>
+          <p>
+            Design • Coordination • Technical Support
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="section-dark" id="contact">
+    <div class="container">
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+
+          <div class="section-label">Contact Us</div>
+
+          <h2>
+            มีโครงการที่ต้องการทีมงาน MEP?
+          </h2>
+
+          <p>
+            ติดต่อเราเพื่อพูดคุยรายละเอียดงาน
+            ขอบเขตโครงการ และแนวทางดำเนินงาน
+          </p>
+
+          <div class="contact-list">
+
+            <!-- เปลี่ยนเป็นเบอร์จริง -->
+            <div class="contact-item">
+              <small>โทรศัพท์</small>
+              <a href="tel:+66912345678">
+                091-234-5678
+              </a>
+            </div>
+
+            <!-- ตรวจสอบว่ามี mailbox นี้จริงก่อนใช้งาน -->
+            <div class="contact-item">
+              <small>อีเมล</small>
+              <a href="mailto:info@puntaerawan.com">
+                info@puntaerawan.com
+              </a>
+            </div>
+
+            <!-- เปลี่ยนเป็นที่อยู่จริง -->
+            <div class="contact-item">
+              <small>สำนักงาน</small>
+              <span>
+                กรุณาใส่ที่อ
+              </span>
+            </div>
+
+            <div class="contact-item">
+              <small>Website</small>
+              <a href="https://puntaerawan.com">
+                puntaerawan.com
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="contact-action">
+
+          <h3>Punta Erawan Co., Ltd.</h3>
+
+          <p>
+            MEP Engineering & Contractor
+            สำหรับงานก่อสร้าง งานปรับปรุง
+            และงานระบบประกอบอาคาร
+          </p>
+
+          <a
+            class="btn btn-green"
+            href="mailto:punta.erawan@gmail.com"
+          >
+            ส่งอีเมลหาเรา
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+
+      <div class="footer-brand">
+        Punta Erawan Co., Ltd.
+      </div>
+
+      <div>
+        © 2026 Punta Erawan Co., Ltd. All Rights Reserved.
+      </div>
+
+    </div>
+  </footer>
+
 </body>
 </html>
